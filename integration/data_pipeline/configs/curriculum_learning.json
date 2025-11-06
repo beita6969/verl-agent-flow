@@ -1,0 +1,57 @@
+{
+  "name": "Curriculum Learning - Math Focus",
+  "description": "Progressive difficulty curriculum for math reasoning",
+  "output_prefix": "curriculum_stage",
+  "n_stages": 3,
+
+  "datasets": [
+    {
+      "name": "gsm8k",
+      "weight": 1.0,
+      "difficulty": "easy",
+      "task_type": "math",
+      "stage": 1
+    },
+    {
+      "name": "deepmath",
+      "weight": 1.0,
+      "max_samples": 30000,
+      "difficulty": "medium",
+      "task_type": "math",
+      "stage": 2
+    },
+    {
+      "name": "math",
+      "weight": 1.0,
+      "difficulty": "hard",
+      "task_type": "math",
+      "stage": 2
+    },
+    {
+      "name": "aime2024",
+      "weight": 1.0,
+      "repeats": 10,
+      "difficulty": "very_hard",
+      "task_type": "math",
+      "stage": 3
+    }
+  ],
+
+  "training_recommendations": {
+    "stage_1": {
+      "epochs": 2,
+      "learning_rate": "1e-6",
+      "description": "Warmup on basic math"
+    },
+    "stage_2": {
+      "epochs": 3,
+      "learning_rate": "5e-7",
+      "description": "Intermediate and advanced problems"
+    },
+    "stage_3": {
+      "epochs": 5,
+      "learning_rate": "2e-7",
+      "description": "Competition-level fine-tuning"
+    }
+  }
+}

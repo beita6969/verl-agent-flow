@@ -1,0 +1,7 @@
+models:
+  "gpt-4o-mini":
+    api_type: "openai"
+    base_url: "https://api.openai.com/v1"
+    api_key: "YOUR_OPENAI_API_KEY_HERE"
+    temperature: 0.7
+CALC_USAGE: True
